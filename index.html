@@ -185,7 +185,7 @@
 <meta name="theme-color" content="#05070f">
 <style id="theme-2026">
 /* ===== Thème 2026 — nuit futuriste ciel / violet (apparence uniquement) ===== */
-:root{--radius:20px;--radius-sm:14px;color-scheme:dark}
+:root{--radius:20px;--radius-sm:14px;color-scheme:dark}html:has(body.day){color-scheme:light}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 ::selection{background:rgba(56,189,248,.35);color:#fff}
@@ -309,6 +309,7 @@ summary{min-height:44px;display:flex;align-items:center}
 </style>
 </head>
 <body class="night">
+<script>try{var t=localStorage.getItem("rgis-theme");if(t==="day"||(t!=="night"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)){document.body.classList.remove("night");document.body.classList.add("day");}}catch(e){}</script>
 
 <header class="topbar"><div id="scrollfil"></div><div class="topbar-in">
   <div class="brand"><span class="dot"></span>RGIS · <span data-i18n="brand">Heures &amp; paie de Julien</span></div>
@@ -643,7 +644,9 @@ $('btnTheme').addEventListener('click', ()=>{
   const night = document.body.classList.toggle('night');
   document.body.classList.toggle('day', !night);
   $('btnTheme').textContent = night ? '☀️' : '🌙';
+  try { localStorage.setItem('rgis-theme', night ? 'night' : 'day'); } catch(e) {}
 });
+$('btnTheme').textContent = document.body.classList.contains('day') ? '🌙' : '☀️';
 /* language */
 function applyLang(){
   // capture the original French text on first run so we can switch back

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page introuvable — Mes heures et ma paie</title>
+<meta name="theme-color" content="#05070f">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+html:has(body.day){color-scheme:light}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;
+ font-family:Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .45s ease,color .45s ease}
+body.night{--ink:#e8effc;--muted:#97a7c6;--surface:rgba(13,19,38,.72);--border:rgba(125,170,240,.22);
+ --btn-bg:rgba(56,189,248,.08);--btn-ink:#e8effc;--btn-border:rgba(125,170,240,.34);
+ color:var(--ink);background-color:#05070f;
+ background-image:radial-gradient(ellipse 62% 42% at 18% 6%,rgba(56,189,248,.20),transparent 62%),
+ radial-gradient(ellipse 52% 38% at 86% 16%,rgba(167,139,250,.18),transparent 62%),
+ linear-gradient(165deg,#070b18 0%,#05070f 52%,#04060d 100%)}
+body.day{--ink:#0b1226;--muted:#55658a;--surface:rgba(255,255,255,.78);--border:rgba(56,130,220,.28);
+ --btn-bg:rgba(255,255,255,.66);--btn-ink:#0b1226;--btn-border:rgba(56,130,220,.38);
+ color:var(--ink);background-color:#edf1fb;
+ background-image:radial-gradient(ellipse 58% 40% at 15% 8%,rgba(56,189,248,.28),transparent 62%),
+ radial-gradient(ellipse 48% 34% at 88% 14%,rgba(167,139,250,.30),transparent 60%),
+ linear-gradient(165deg,#f6f8fe 0%,#e6ecfa 100%)}
+.card{max-width:520px;width:100%;text-align:center;padding:40px 28px;border-radius:20px;
+ background:var(--surface);border:1px solid var(--border);
+ box-shadow:0 18px 44px rgba(0,0,0,.28),0 0 34px rgba(124,58,237,.18);backdrop-filter:blur(14px) saturate(140%)}
+.code{font-size:4.5rem;font-weight:800;line-height:1;margin:0;
+ background:linear-gradient(120deg,#38bdf8,#818cf8,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body.day .code{background:linear-gradient(120deg,#0284c7,#6366f1,#7c3aed);-webkit-background-clip:text;background-clip:text}
+h1{font-size:1.4rem;margin:16px 0 8px}
+p{color:var(--muted);margin:0 0 24px;line-height:1.55}
+a.home{display:inline-block;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700;color:#fff;
+ background:linear-gradient(120deg,#0284c7,#7c3aed);box-shadow:0 6px 18px rgba(56,189,248,.32),0 3px 12px rgba(124,58,237,.30)}
+a.home:focus-visible,button:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+#btn-theme{position:fixed;top:16px;right:16px;min-height:40px;padding:8px 14px;border-radius:12px;cursor:pointer;
+ background:var(--btn-bg);color:var(--btn-ink);border:1px solid var(--btn-border);font:inherit;font-weight:600}
+</style>
+</head>
+<body class="night">
+<script>try{var t=localStorage.getItem("rgis-theme");if(t==="day"||(t!=="night"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))document.body.className="day";}catch(e){}</script>
+<button id="btn-theme" type="button" aria-label="Basculer le thème jour / nuit"><span id="btn-theme-ico">☀️</span> Thème</button>
+<main class="card">
+<p class="code">404</p>
+<h1>Page introuvable</h1>
+<p>Cette page n’existe pas ou a été déplacée.</p>
+<a class="home" href="/rgis-heures-paie/">Retour à l’accueil</a>
+</main>
+<script>
+(function(){
+  var ico=document.getElementById("btn-theme-ico");
+  function sync(){ico.textContent=document.body.classList.contains("day")?"🌙":"☀️";}
+  document.getElementById("btn-theme").addEventListener("click",function(){
+    var day=!document.body.classList.contains("day");
+    document.body.className=day?"day":"night";
+    try{localStorage.setItem("rgis-theme",day?"day":"night");}catch(e){}
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>
