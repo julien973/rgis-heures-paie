@@ -306,6 +306,14 @@ summary{min-height:44px;display:flex;align-items:center}
   *,*::before,*::after{transition:none!important;animation:none!important}
   html{scroll-behavior:auto}
 }
+/* Correctif contraste jour 2026-12-16 — surcharge jour uniquement, nuit inchangée */
+body.day{--accent:#0369a1}
+body.day .btn.primary,body.day .langbtns .btn.active,body.day h2 .n,
+body.day .profile .p-tag,body.day #btnNotice.open-state{
+  background:linear-gradient(120deg,#0369a1,#6d28d9)}
+body.day .splitbar #sbNet{background:linear-gradient(90deg,#075985,#0369a1)!important}
+body.day .splitbar #sbCot{background:linear-gradient(90deg,#6d28d9,#7c3aed)!important}
+body.day::selection,body.day ::selection{background:rgba(2,132,199,.28);color:#0c2d48}
 </style>
 </head>
 <body class="night">

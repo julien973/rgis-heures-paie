@@ -36,6 +36,9 @@ a.home{display:inline-block;padding:12px 22px;border-radius:12px;text-decoration
 a.home:focus-visible,button:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
 #btn-theme{position:fixed;top:16px;right:16px;min-height:40px;padding:8px 14px;border-radius:12px;cursor:pointer;
  background:var(--btn-bg);color:var(--btn-ink);border:1px solid var(--btn-border);font:inherit;font-weight:600}
+/* Correctif contraste jour 2026-12-16 — surcharge jour uniquement, nuit inchangée */
+body.day a.home{background:linear-gradient(120deg,#0369a1,#6d28d9)}
+body.day::selection,body.day ::selection{background:rgba(2,132,199,.28);color:#0c2d48}
 </style>
 </head>
 <body class="night">
