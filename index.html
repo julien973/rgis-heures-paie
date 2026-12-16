@@ -182,8 +182,133 @@
   #btnRdv{text-decoration:none;gap:6px;display:inline-flex;align-items:center}
   @media(max-width:560px){ .stat .val{font-size:1.25rem} td,th{padding:6px 6px} }
 </style>
+<meta name="theme-color" content="#05070f">
+<style id="theme-2026">
+/* ===== Thème 2026 — nuit futuriste ciel / violet (apparence uniquement) ===== */
+:root{--radius:20px;--radius-sm:14px;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+::selection{background:rgba(56,189,248,.35);color:#fff}
+body.night{
+  --surface:rgba(13,19,38,.72);--ink:#e8effc;--muted:#97a7c6;
+  --accent:#38bdf8;--accent-ink:#7dd3fc;--accent-soft:rgba(56,189,248,.13);
+  --gold:#a78bfa;--gold-soft:rgba(167,139,250,.14);
+  --border:rgba(125,170,240,.20);--border-strong:rgba(125,170,240,.42);
+  --th-bg:rgba(17,26,52,.85);--th-ink:#dbeafe;
+  --row-even:rgba(56,189,248,.05);--row-hover:rgba(56,189,248,.12);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);
+  --shadow-md:0 2px 8px rgba(0,0,0,.4),0 18px 44px rgba(0,0,0,.5);
+  --topbar-bg:rgba(5,7,15,.72);--topbar-border:rgba(125,170,240,.16);
+  --hero-bar:linear-gradient(90deg,#38bdf8,#818cf8,#a78bfa);
+  --chip-bg:rgba(56,189,248,.07);--input-bg:rgba(5,8,18,.55);
+  color:var(--ink);
+  background:
+    radial-gradient(900px 520px at 85% -5%,rgba(56,189,248,.16),transparent 60%),
+    radial-gradient(760px 460px at 5% 15%,rgba(167,139,250,.14),transparent 62%),
+    radial-gradient(700px 500px at 80% 100%,rgba(124,58,237,.10),transparent 62%),
+    linear-gradient(180deg,#070b18 0%,#05070f 55%,#04060d 100%);
+  background-attachment:fixed;
+}
+body.day{
+  --surface:rgba(255,255,255,.78);--ink:#0b1226;--muted:#55658a;
+  --accent:#0284c7;--accent-ink:#0369a1;--accent-soft:rgba(56,189,248,.13);
+  --gold:#7c3aed;--gold-soft:rgba(167,139,250,.16);
+  --border:rgba(56,130,220,.28);--border-strong:rgba(56,130,220,.45);
+  --th-bg:#16213f;--th-ink:#eaf2ff;
+  --row-even:rgba(56,189,248,.07);--row-hover:rgba(56,189,248,.15);
+  --shadow-sm:0 1px 3px rgba(11,24,60,.06),0 6px 18px rgba(11,24,60,.08);
+  --shadow-md:0 2px 8px rgba(11,24,60,.07),0 18px 44px rgba(11,24,60,.15);
+  --topbar-bg:rgba(243,246,253,.80);--topbar-border:rgba(56,130,220,.18);
+  --hero-bar:linear-gradient(90deg,#0284c7,#6366f1,#7c3aed);
+  --chip-bg:rgba(255,255,255,.62);--input-bg:#fbfcff;
+  color:var(--ink);
+  background:
+    radial-gradient(900px 520px at 85% -5%,rgba(56,189,248,.22),transparent 60%),
+    radial-gradient(760px 460px at 5% 15%,rgba(167,139,250,.22),transparent 62%),
+    linear-gradient(180deg,#f6f8fe 0%,#e6ecfa 100%);
+  background-attachment:fixed;
+}
+.topbar,.botbar{backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
+#scrollfil{box-shadow:0 0 12px rgba(56,189,248,.65)}
+.brand .dot{background:linear-gradient(135deg,#38bdf8,#a78bfa);box-shadow:0 0 12px rgba(56,189,248,.7)}
+.btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:rgba(56,189,248,.55);color:var(--accent-ink)}
+.btn.primary,body.night .btn.primary{border-color:transparent;color:#fff;
+  background:linear-gradient(120deg,#0284c7,#7c3aed);
+  box-shadow:0 6px 18px rgba(56,189,248,.32),0 3px 12px rgba(124,58,237,.30)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:2px solid #38bdf8;outline-offset:2px}
+.langbtns .btn.active,body.night .langbtns .btn.active{border-color:transparent;color:#fff;
+  background:linear-gradient(120deg,#0284c7,#7c3aed)}
+.hero h1{letter-spacing:-.02em;line-height:1.15}
+.hero-bar{box-shadow:0 0 14px rgba(56,189,248,.45)}
+.card,.stat,.notice,.pay{backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+.card{border-radius:20px}
+.stat{border-radius:18px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.pay{border-radius:16px;transition:transform .18s,box-shadow .18s,border-color .18s}
+@media(hover:hover) and (pointer:fine){
+  .stat:hover,.pay:hover{transform:translateY(-3px);border-color:rgba(56,189,248,.45);
+    box-shadow:0 14px 36px rgba(0,0,0,.35),0 0 26px rgba(124,58,237,.22)}
+}
+.stat.acc .val{background:linear-gradient(120deg,#38bdf8,#818cf8);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat.gold .val{background:linear-gradient(120deg,#a78bfa,#38bdf8);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body.day .stat.acc .val{background:linear-gradient(120deg,#0284c7,#6366f1);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body.day .stat.gold .val{background:linear-gradient(120deg,#7c3aed,#0284c7);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h2 .n,body.night h2 .n{background:linear-gradient(135deg,#0284c7,#7c3aed);color:#fff;border-radius:9px;
+  box-shadow:0 4px 12px rgba(56,189,248,.35)}
+.profile{border-radius:20px;border-color:rgba(125,170,240,.4)}
+.profile .p-tag,body.night .profile .p-tag{background:linear-gradient(120deg,#0284c7,#7c3aed);color:#fff}
+.ctl{border-radius:14px}
+.ctl input{min-height:44px;border-radius:10px}
+.ctl input:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.25)}
+th{background:linear-gradient(90deg,rgba(2,132,199,.55),rgba(124,58,237,.45));color:#eaf2ff}
+body.day th{background:linear-gradient(90deg,#0369a1,#6d28d9)}
+td input:focus{border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.22)}
+.splitbar{border-radius:12px;box-shadow:var(--shadow-sm)}
+.splitbar #sbNet{background:linear-gradient(90deg,#0284c7,#38bdf8)!important}
+.splitbar #sbCot{background:linear-gradient(90deg,#7c3aed,#a78bfa)!important}
+.legend i{border-radius:4px}
+.legend span:first-child i{background:#38bdf8!important}
+.legend span:last-child i{background:#a78bfa!important}
+.bar{background:linear-gradient(180deg,#4ade80,rgba(74,222,128,.25));border-radius:9px 9px 3px 3px;
+  box-shadow:0 0 14px rgba(74,222,128,.25)}
+.bar.gold{background:linear-gradient(180deg,#fbbf24,rgba(251,191,36,.25));
+  box-shadow:0 0 14px rgba(251,191,36,.25)}
+.pay .when{color:var(--accent-ink)}
+.pay.ghost .when{color:var(--gold)}
+.pill{background:var(--gold-soft);color:var(--gold)}
+details{border-radius:14px}
+summary{min-height:44px;display:flex;align-items:center}
+.notice{border-color:rgba(56,189,248,.5);border-radius:20px}
+.notice-head{background:linear-gradient(90deg,rgba(56,189,248,.14),rgba(167,139,250,.14))}
+#btnNotice.open-state,body.night #btnNotice.open-state{border-color:transparent;color:#fff;
+  background:linear-gradient(120deg,#0284c7,#7c3aed)}
+.botbar-in{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+@media(max-width:640px){
+  .wrap{padding:0 14px 84px}
+  .topbar-in,.botbar-in{padding-left:14px;padding-right:14px}
+  .hero{margin-top:24px}
+  .stats{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .stat{padding:14px}
+  .card{padding:18px 16px}
+  section{margin:26px 0}
+  .controls{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .pays{grid-template-columns:1fr}
+  .profile{padding:16px 14px}
+  .notice-head{padding:14px}
+  .notice-head .btn{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
-<body class="day">
+<body class="night">
 
 <header class="topbar"><div id="scrollfil"></div><div class="topbar-in">
   <div class="brand"><span class="dot"></span>RGIS · <span data-i18n="brand">Heures &amp; paie de Julien</span></div>
@@ -192,7 +317,7 @@
     <button class="btn lang" id="btnEN"><img class="flag" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='c'%3E%3Cpath d='M0 0h60v30H0z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='60' height='30' fill='%23002169'/%3E%3Cpath d='M0 0l60 30M60 0L0 30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0 0l60 30M60 0L0 30' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E">EN</button>
   </div>
   <a class="btn" id="btnRdv" data-repo="rdv-importants" data-live="https://julien973.github.io/rdv-importants/" data-hack="https://raw.githack.com/julien973/rdv-importants/main/index.html" href="https://raw.githack.com/julien973/rdv-importants/main/index.html" target="_blank" rel="noopener" title="Voir les dates des missions dans Mon calendrier">📅 <span data-i18n="rdvLink">Mon calendrier</span></a>
-  <button class="btn" id="btnTheme" title="Jour / Nuit">🌙</button>
+  <button class="btn" id="btnTheme" title="Jour / Nuit">☀️</button>
 </div></header>
 
 <div class="wrap">
